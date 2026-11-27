@@ -157,7 +157,7 @@
     <p class="sub">Escolha os produtos e a quantidade. O pedido é enviado pronto pelo WhatsApp.</p>
     <div id="lista"></div>
     <noscript><div class="ns">⚠️ Este visualizador não permite o formulário. Abra o link no <b>Chrome</b> ou <b>Samsung Internet</b>, ou faça o pedido direto:
-      <ul><li><span>Blend Premium em grãos – 1 kg</span><b>R$ 60,00</b></li><li><span>Blend Premium moído – 1 kg</span><b>R$ 60,00</b></li><li><span>Blend Premium moído – 500 g</span><b>R$ 35,00</b></li><li><span>Blend Especial – 500 g</span><b>R$ 30,00</b></li><li><span>Blend Dia a Dia – 500 g</span><b>R$ 25,00</b></li></ul>
+      <ul><li><span>Blend Premium em grãos – 1 kg</span><b>R$ 60,00</b></li><li><span>Blend Premium moído – 1 kg</span><b>R$ 60,00</b></li><li><span>Blend Premium moído – 500 g</span><b>R$ 35,00</b></li><li><span>Blend Especial moído – 500 g</span><b>R$ 30,00</b></li><li><span>Blend Dia a Dia moído – 500 g</span><b>R$ 25,00</b></li></ul>
       <a class="send" href="https://wa.me/5527992285574?text=Ol%C3%A1%21%20Quero%20fazer%20um%20pedido%20da%20Black%20Coffee%20Friday%20%E2%98%95%0A%0AProdutos%20e%20quantidades%3A%0A">Pedir com Uarlem</a>
       <a class="send" href="https://wa.me/5527999389538?text=Ol%C3%A1%21%20Quero%20fazer%20um%20pedido%20da%20Black%20Coffee%20Friday%20%E2%98%95%0A%0AProdutos%20e%20quantidades%3A%0A">Pedir com Paula</a></div></noscript>
   </section>
@@ -208,7 +208,7 @@ const GRUPOS = [
   {id:"dia", nome:"Blend Dia a Dia", cor:"#c98b5a",
    desc:"Grãos menores e menos uniformes, mas classificados para uma torra de alta qualidade: um café excelente para o seu dia a dia."}
 ];
-const PRODUTOS = [{"id": "p1", "grupo": "premium", "nome": "Blend Premium em grãos – 1 kg", "normal": 80, "promo": 60}, {"id": "p2", "grupo": "premium", "nome": "Blend Premium moído – 1 kg", "normal": 80, "promo": 60}, {"id": "p3", "grupo": "premium", "nome": "Blend Premium moído – 500 g", "normal": 45, "promo": 35}, {"id": "p4", "grupo": "especial", "nome": "Blend Especial – 500 g", "normal": 40, "promo": 30}, {"id": "p5", "grupo": "dia", "nome": "Blend Dia a Dia – 500 g", "normal": 35, "promo": 25}];
+const PRODUTOS = [{"id": "p1", "grupo": "premium", "nome": "Blend Premium em grãos – 1 kg", "normal": 80, "promo": 60}, {"id": "p2", "grupo": "premium", "nome": "Blend Premium moído – 1 kg", "normal": 80, "promo": 60}, {"id": "p3", "grupo": "premium", "nome": "Blend Premium moído – 500 g", "normal": 45, "promo": 35}, {"id": "p4", "grupo": "especial", "nome": "Blend Especial moído – 500 g", "normal": 40, "promo": 30}, {"id": "p5", "grupo": "dia", "nome": "Blend Dia a Dia moído – 500 g", "normal": 35, "promo": 25}];
 
 const qtd = {}; PRODUTOS.forEach(p => qtd[p.id] = 0);
 const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
@@ -222,7 +222,7 @@ GRUPOS.forEach(g => {
   div.innerHTML = `<div class="group-h"><span class="dot" style="background:${g.cor}"></span><h3>${g.nome}</h3></div>
     <p class="group-desc">${g.desc}</p>` +
     itens.map(p => `<div class="item" id="it-${p.id}">
-      <div><div class="name">${p.nome}</div>
+      <div><div class="name">${p.nome.replace(/(\S+ – .*)$/, '<span style="white-space:nowrap">$1</span>')}</div>
         <div class="prices"><span class="old">${brl(p.normal)}</span><span class="new">${brl(p.promo)}</span><span class="off">-${off(p)}%</span></div></div>
       <div class="stepper">
         <button type="button" aria-label="Diminuir" data-id="${p.id}" data-d="-1" disabled>−</button>
