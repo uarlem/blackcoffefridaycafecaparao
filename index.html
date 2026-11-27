@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Black Coffee Friday – Café Especial do Caparaó Capixaba</title>
 <meta name="theme-color" content="#120a06">
+<meta name="format-detection" content="telephone=no">
 <style>
   :root{
     --bg:#120a06; --bg2:#1d110a; --card:#24160d; --line:#3a2617;
@@ -12,29 +13,25 @@
     --green:#25d366; --green2:#1da851; --red:#ff4d3d;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
+  html{background:#050302; -webkit-text-size-adjust:100%; text-size-adjust:100%}
+  a,button,input,textarea{-webkit-tap-highlight-color:transparent; touch-action:manipulation}
+  button,input,textarea{-webkit-appearance:none; appearance:none}
   body{
     background:#050302;
     font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
     color:var(--cream); -webkit-font-smoothing:antialiased;
-    display:flex; justify-content:center; align-items:center;
   }
-  /* Moldura 9:16 */
-  .frame{
-    width:min(100vw, calc(100vh * 9 / 16)); height:100vh;
-    background:var(--bg); overflow-y:auto; overflow-x:hidden; position:relative;
-    scroll-behavior:smooth;
-  }
-  @media (max-width:600px){ .frame{width:100vw; height:100dvh} }
-  @media (min-width:601px){ .frame{border-radius:22px; height:min(100vh, 960px); width:calc(min(100vh, 960px) * 9 / 16); box-shadow:0 0 0 1px #2a1a10, 0 30px 80px rgba(0,0,0,.7)} }
+  /* Coluna 9:16 – a rolagem é da própria página (mais compatível com Samsung Internet, WebViews e visualizadores) */
+  .frame{ width:100%; max-width:56.25vh; min-width:min(100%, 360px); margin:0 auto; background:var(--bg); position:relative; }
+  @media (max-width:600px){ .frame{max-width:100%} }
 
   /* HERO */
-  .hero{position:relative; aspect-ratio:9/16; max-height:100%; overflow:hidden; display:flex; flex-direction:column}
+  .hero{position:relative; height:100vh; height:100svh; min-height:560px; max-height:calc(min(100vw, 56.25vh) * 16 / 9); overflow:hidden; display:flex; flex-direction:column}
   .hero img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 40%}
   .hero::after{content:""; position:absolute; inset:0;
     background:linear-gradient(180deg, rgba(18,10,6,.92) 0%, rgba(18,10,6,.15) 30%, rgba(18,10,6,0) 50%, rgba(18,10,6,.55) 72%, rgba(18,10,6,1) 100%)}
   .hero > *:not(img){position:relative; z-index:2}
-  .ribbon{margin:18px auto 0; background:var(--gold); color:#1a0e06; font-weight:900; letter-spacing:.18em;
+  .ribbon{margin:calc(18px + env(safe-area-inset-top, 0px)) auto 0; background:var(--gold); color:#1a0e06; font-weight:900; letter-spacing:.18em;
     font-size:11px; padding:6px 14px; border-radius:999px; text-transform:uppercase}
   .title{text-align:center; margin-top:10px; line-height:.92; text-transform:uppercase; font-weight:900}
   .title .l1{display:block; font-size:clamp(34px, 11vw, 54px); color:#fff; letter-spacing:.02em; text-shadow:0 3px 0 #000}
@@ -80,7 +77,7 @@
   .new{font-size:20px; font-weight:900; color:var(--gold)}
   .off{font-size:10.5px; font-weight:900; background:var(--red); color:#fff; padding:2px 6px; border-radius:6px}
   .stepper{display:flex; align-items:center; background:#120a06; border:1px solid var(--line); border-radius:999px}
-  .stepper button{width:36px; height:36px; border:0; background:transparent; color:var(--gold); font-size:22px; font-weight:900; cursor:pointer; border-radius:50%}
+  .stepper button{width:40px; height:40px; border:0; padding:0; line-height:1; user-select:none; -webkit-user-select:none; background:transparent; color:var(--gold); font-size:22px; font-weight:900; cursor:pointer; border-radius:50%}
   .stepper button:disabled{color:#5a4433; cursor:default}
   .stepper output{min-width:26px; text-align:center; font-weight:900; font-size:16px}
 
@@ -93,7 +90,7 @@
   .summary .tot{border-top:1px solid var(--line); margin-top:6px; padding-top:8px; font-size:17px; font-weight:900; color:var(--gold)}
   .summary .save{font-size:12px; color:var(--green); text-align:right; margin-top:2px}
   label{display:block; font-size:12px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; margin:14px 0 6px}
-  input,textarea{width:100%; background:#0d0704; border:1px solid var(--line); color:#fff; border-radius:12px; padding:12px; font:inherit; font-size:15px}
+  input,textarea{width:100%; background:#0d0704; border:1px solid var(--line); color:#fff; border-radius:12px; padding:12px; font:inherit; font-size:16px; box-shadow:none}
   input:focus,textarea:focus{outline:none; border-color:var(--gold)}
   textarea{resize:none; height:64px}
   .send{display:flex; align-items:center; justify-content:center; gap:10px; width:100%; margin-top:16px; border:0; cursor:pointer;
@@ -107,16 +104,24 @@
   .step2{display:none; margin-top:14px; background:#0f2a18; border:1px solid #1f6b3a; border-radius:14px; padding:14px; text-align:center}
   .step2.show{display:block}
   .step2 p{font-size:13.5px; line-height:1.45}
-  footer{padding:22px 18px 34px; text-align:center; font-size:12px; color:var(--muted); line-height:1.6; border-top:1px solid var(--line)}
+  footer{padding:22px 18px calc(34px + env(safe-area-inset-bottom, 0px)); text-align:center; font-size:12px; color:var(--muted); line-height:1.6; border-top:1px solid var(--line)}
   footer a{color:var(--gold); text-decoration:none; font-weight:700}
 
   /* Barra flutuante de total */
-  .floatbar{position:sticky; bottom:0; z-index:20; display:none; align-items:center; justify-content:space-between; gap:10px;
-    background:rgba(18,10,6,.96); backdrop-filter:blur(6px); border-top:1px solid var(--gold); padding:10px 14px}
+  .floatbar{position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:inherit; z-index:20; display:none; align-items:center; justify-content:space-between; gap:10px;
+    background:rgba(18,10,6,.96); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); border-top:1px solid var(--gold); padding:10px 14px calc(10px + env(safe-area-inset-bottom, 0px))}
+  .ns{background:var(--card); border:1px solid var(--gold); border-radius:14px; padding:14px; margin-top:14px; font-size:14px; line-height:1.5}
+  .ns ul{list-style:none; margin:10px 0} .ns li{display:flex; justify-content:space-between; gap:8px; padding:4px 0; border-bottom:1px solid var(--line)}
+  .ns li b{color:var(--gold); white-space:nowrap}
   .floatbar.show{display:flex}
+  @media (min-width:601px){ .floatbar{max-width:56.25vh} }
+  .order{padding-bottom:calc(90px + env(safe-area-inset-bottom, 0px))}
+  .floatbar.kb{display:none!important}
+  section{scroll-margin-top:8px}
   .floatbar .t{font-size:12px; color:var(--muted)} .floatbar .t b{display:block; font-size:18px; color:var(--gold)}
   .floatbar a{background:var(--green); color:#062b14; font-weight:900; text-decoration:none; padding:10px 16px; border-radius:999px; font-size:14px}
 </style>
+<noscript><style>.order,.floatbar{display:none!important}</style></noscript>
 </head>
 <body>
 <div class="frame" id="frame">
@@ -127,9 +132,9 @@
     <div class="ribbon">Café Especial do Caparaó Capixaba</div>
     <h1 class="title"><span class="l1">Black Coffee</span><span class="l2">Friday</span></h1>
     <div class="hero-bottom">
-      <div class="badge"><small>ATÉ</small><b>28% OFF</b></div>
+      <div class="badge"><small>ATÉ</small><b>29% OFF</b></div>
       <p class="tagline">Preço tão baixo que <em>até o grão ficou bravo!</em></p>
-      <a class="cta" href="#produtos">☕ Ver ofertas e pedir</a>
+      <a class="cta" href="#produtos" data-goto="produtos">☕ Ver ofertas e pedir</a>
     </div>
   </header>
 
@@ -151,6 +156,10 @@
     <h2>Ofertas Black Friday</h2>
     <p class="sub">Escolha os produtos e a quantidade. O pedido é enviado pronto pelo WhatsApp.</p>
     <div id="lista"></div>
+    <noscript><div class="ns">⚠️ Este visualizador não permite o formulário. Abra o link no <b>Chrome</b> ou <b>Samsung Internet</b>, ou faça o pedido direto:
+      <ul><li><span>Blend Premium em grãos – 1 kg</span><b>R$ 60,00</b></li><li><span>Blend Premium moído – 1 kg</span><b>R$ 60,00</b></li><li><span>Blend Premium moído – 500 g</span><b>R$ 35,00</b></li><li><span>Blend Especial – 500 g</span><b>R$ 30,00</b></li><li><span>Blend Dia a Dia – 500 g</span><b>R$ 25,00</b></li></ul>
+      <a class="send" href="https://wa.me/5527992285574?text=Ol%C3%A1%21%20Quero%20fazer%20um%20pedido%20da%20Black%20Coffee%20Friday%20%E2%98%95%0A%0AProdutos%20e%20quantidades%3A%0A">Pedir com Uarlem</a>
+      <a class="send" href="https://wa.me/5527999389538?text=Ol%C3%A1%21%20Quero%20fazer%20um%20pedido%20da%20Black%20Coffee%20Friday%20%E2%98%95%0A%0AProdutos%20e%20quantidades%3A%0A">Pedir com Paula</a></div></noscript>
   </section>
 
   <!-- PEDIDO -->
@@ -164,11 +173,11 @@
     <label for="obs">Observações (opcional)</label>
     <textarea id="obs" placeholder="Bairro, entrega ou retirada, melhor horário…"></textarea>
 
-    <a class="send" id="sendU" href="#" role="button">
+    <a class="send" id="sendU" href="https://wa.me/5527992285574" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
       Enviar pedido para Uarlem
     </a>
-    <a class="send" id="sendP" href="#" role="button">
+    <a class="send" id="sendP" href="https://wa.me/5527999389538" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
       Enviar pedido para Paula
     </a>
@@ -185,7 +194,7 @@
 
   <div class="floatbar" id="floatbar">
     <div class="t">Total do pedido<b id="ftotal">R$ 0,00</b></div>
-    <a href="#pedido">Finalizar ›</a>
+    <a href="#pedido" data-goto="pedido">Finalizar ›</a>
   </div>
 </div>
 
@@ -249,6 +258,7 @@ function render(){
   document.getElementById("ftotal").textContent = brl(total);
   document.getElementById("floatbar").classList.toggle("show", sel.length > 0);
   document.getElementById("err").textContent = "";
+  if (typeof atualizarLinks === "function") atualizarLinks();
 }
 
 function mensagem(){
@@ -263,21 +273,39 @@ function mensagem(){
 
 function validar(){
   const err = document.getElementById("err");
-  if (itensPedido().length === 0){ err.textContent = "Escolha pelo menos um produto."; document.getElementById("produtos").scrollIntoView(); return false; }
-  if (!document.getElementById("nome").value.trim()){ err.textContent = "Informe seu nome."; document.getElementById("nome").focus(); return false; }
+  if (itensPedido().length === 0){ err.textContent = "Escolha pelo menos um produto."; irPara("produtos"); return false; }
+  if (!document.getElementById("nome").value.trim()){ err.textContent = "Informe seu nome."; irPara("pedido"); document.getElementById("nome").focus({preventScroll:true}); return false; }
   err.textContent = ""; return true;
 }
 
-function abrir(tel){ window.open(`https://wa.me/${tel}?text=${encodeURIComponent(mensagem())}`, "_blank", "noopener"); }
+const MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+function atualizarLinks(){
+  const t = encodeURIComponent(mensagem());
+  [["sendU", TEL_U], ["sendP", TEL_P]].forEach(([id, tel]) => {
+    const a = document.getElementById(id);
+    a.href = `https://wa.me/${tel}?text=${t}`;
+    if (MOBILE) a.removeAttribute("target"); else a.target = "_blank";
+  });
+}
+["sendU","sendP"].forEach(id => document.getElementById(id).addEventListener("click", e => {
+  atualizarLinks();
+  if (!validar()) e.preventDefault();   // se válido, o próprio link abre o WhatsApp
+}));
+["nome","obs"].forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener("input", atualizarLinks);
+  el.addEventListener("focus", () => document.getElementById("floatbar").classList.add("kb"));
+  el.addEventListener("blur",  () => document.getElementById("floatbar").classList.remove("kb"));
+});
 
-document.getElementById("sendU").addEventListener("click", e => {
-  e.preventDefault(); if (!validar()) return;
-  abrir(TEL_U);
-});
-document.getElementById("sendP").addEventListener("click", e => {
-  e.preventDefault(); if (!validar()) return;
-  abrir(TEL_P);
-});
+// Rolagem robusta: funciona mesmo onde o salto por âncora (#) falha
+function irPara(id){
+  const el = document.getElementById(id); if (!el) return;
+  const y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - 8;
+  try { window.scrollTo({top:y, behavior:"smooth"}); } catch(e) { window.scrollTo(0, y); }
+  setTimeout(() => { if (Math.abs(el.getBoundingClientRect().top) > 40) window.scrollTo(0, y); }, 700);
+}
+document.querySelectorAll("[data-goto]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); irPara(a.dataset.goto); }));
 
 render();
 </script>
